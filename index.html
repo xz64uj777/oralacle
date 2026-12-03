@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b31"><title>Oracle • Bitcoin Weather</title>
 <style>
 :root{color-scheme:dark;--bg:#101b31;--panel:#192941;--muted:#afc1d8;--gold:#ffca73;--line:#36516e;--up:#8ee5bd;--down:#ff9e9e}*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#243b58,var(--bg) 45%);color:#f4f7fb;font:16px/1.45 system-ui,sans-serif;min-height:100vh}main{max-width:850px;margin:auto;padding:20px 14px 40px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:1px}h2{font-size:18px;margin-bottom:12px}.muted,small{color:var(--muted)}.version{font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}.weather{font-size:64px;line-height:1}.price{font-size:clamp(32px,8vw,53px);font-weight:700;letter-spacing:-2px}.outlook{font-size:20px;color:var(--gold);font-weight:650}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{display:grid;gap:5px;font-size:13px;color:var(--muted);flex:1;min-width:120px}button,input,select{font:inherit;min-height:44px;color:#f4f7fb;border:1px solid #52708e;background:#243952;border-radius:10px;padding:9px;max-width:100%}button{cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#122138;padding:10px;border-radius:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:clamp(16px,4vw,24px)}.stat small{font-size:11px}.strip{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.day{flex:0 0 110px;background:#122138;border-radius:12px;text-align:center;padding:12px 6px}.day strong{display:block;font-size:17px}.day .icon{font-size:27px}.up{color:var(--up)}.down{color:var(--down)}.chart{display:block;width:100%;height:auto;overflow:visible}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0}.dot{color:var(--gold)}.band{color:#91b6e9}.row{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.row:last-child{border:0}.notice{font-size:13px;color:var(--muted);margin-top:12px}a{color:#bbd5ff}#status{overflow-wrap:anywhere}details{font-size:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}footer{font-size:12px;color:var(--muted);margin:20px 5px} [hidden]{display:none!important}
- .window{display:grid;grid-template-columns:1.25fr 1fr .85fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:12px 0;font-variant-numeric:tabular-nums}.window:last-child{border:0}.window small{display:block}.window strong{font-size:16px}.risk{color:var(--gold)}.hourhead{margin-top:12px}.hourhead small{display:block} .weather-key{font-size:13px;color:var(--muted);margin:10px 0} .quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quick button{flex:1}.quick button[aria-pressed=true]{background:#ffca73;color:#17243a;border-color:#ffca73}.lead{font-size:22px;font-weight:700;margin:8px 0}.plain{font-size:15px;color:var(--muted);margin:8px 0}.window{grid-template-columns:1fr 1fr;gap:10px}.window .technical{display:none}.show-numbers .window{grid-template-columns:1.2fr 1fr .85fr}.show-numbers .technical{display:block}.window .simple-label{font-size:16px;font-weight:650}.more>summary{font-size:16px;font-weight:650;display:list-item;padding:12px 0}.quick-summary{background:#122138;padding:14px;border-radius:14px;margin:12px 0}.quick-summary p+p{margin-top:8px} </style></head><body><main><header><div><h1>◈ ORACLE</h1><small>Bitcoin weather • short-term outlook</small></div><span class="version">BUILD 03</span></header>
-<section class="panel"><h2>Bitcoin weather</h2><p class="plain">What might the market look like over the next few hours?</p><div class="quick"><button id="today" aria-pressed="false">Today</button><button id="tomorrow" aria-pressed="true">Tomorrow</button></div><details><summary>Choose another day or refresh</summary><div class="controls"><label>Forecast day (your local time)<input id="hourdate" type="date"></label><button id="hourrefresh">Refresh outlook</button></div></details><div id="quicksummary" class="quick-summary" role="status">Checking historical patterns…</div><p id="hourstatus" class="notice" role="status"></p><p class="weather-key">☀️ Usually rose · 🌧️ Usually fell · ☁️ Mixed · ⛈️ Bigger price swings</p><div class="quick"><button id="numbers" aria-pressed="false">Show the numbers</button></div><div id="hourrows"></div><p class="notice">Based on the same dates and hours in past years. Not a guarantee, live trading signal or proven probability.</p><details><summary>Recent market activity and explanation</summary><div id="recent" class="notice"></div><p class="notice">Percentages count past years that rose, not a validated chance of rising. Recent market activity is context only, not yet used in the forecast.</p></details><p class="notice">Hourly source: <a href="https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles" target="_blank" rel="noopener">Coinbase Exchange BTC-USD candles</a>. No fabricated data.</p></section><details class="panel more"><summary>Explore the 7–30 day outlook and price charts</summary><section class="panel"><div class="controls"><label>Forecast starting date (UTC)<input id="date" type="date" disabled></label><label>Forecast horizon<select id="horizon"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label><button id="refresh">Refresh data</button></div><p id="status" class="notice" role="status">Loading daily Bitcoin prices…</p><details><summary>Import historical prices instead</summary><label>Coin Metrics CSV (time and PriceUSD or ReferenceRateUSD)<input id="upload" type="file" accept=".csv,text/csv"></label></details></section>
+ .window{display:grid;grid-template-columns:1.25fr 1fr .85fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:12px 0;font-variant-numeric:tabular-nums}.window:last-child{border:0}.window small{display:block}.window strong{font-size:16px}.risk{color:var(--gold)}.hourhead{margin-top:12px}.hourhead small{display:block} .weather-key{font-size:13px;color:var(--muted);margin:10px 0} .quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quick button{flex:1}.quick button[aria-pressed=true]{background:#ffca73;color:#17243a;border-color:#ffca73}.lead{font-size:22px;font-weight:700;margin:8px 0}.plain{font-size:15px;color:var(--muted);margin:8px 0}.window{grid-template-columns:1fr 1fr;gap:10px}.window .technical{display:none}.show-numbers .window{grid-template-columns:1.2fr 1fr .85fr}.show-numbers .technical{display:block}.window .simple-label{font-size:16px;font-weight:650}.more>summary{font-size:16px;font-weight:650;display:list-item;padding:12px 0}.quick-summary{background:#122138;padding:14px;border-radius:14px;margin:12px 0}.quick-summary p+p{margin-top:8px} .pick{background:#122138;border-radius:15px;padding:16px;margin:12px 0;border:1px solid var(--line)}.pick h3{font-size:18px;margin:0 0 5px}.pick .lead{margin:5px 0;font-size:21px}.pick .agreement{font-size:28px;font-weight:750;margin:6px 0}.pick p+p{margin-top:6px} </style></head><body><main><header><div><h1>◈ ORACLE</h1><small>Bitcoin weather • short-term outlook</small></div><span class="version">BUILD 04</span></header>
+<section class="panel"><h2>Upcoming Bitcoin weather</h2><p class="plain">Only days with a strong historical pattern appear here. No forced daily forecasts.</p><div class="controls"><label>Minimum historical agreement<select id="threshold"><option value="70" selected>70%</option><option value="75">75%</option><option value="80">80%</option><option value="90">90%</option></select></label><button id="hourrefresh">Refresh outlook</button></div><div id="quicksummary" class="quick-summary" role="status">Scanning the next seven days…</div><p id="hourstatus" class="notice" role="status"></p><div id="hourrows"></div><p class="notice">Historical agreement is how often prices moved in the stated direction in matching prior years, not a validated probability of future movement or profit. Multiple windows are compared, so apparent patterns can occur by chance.</p><details><summary>How these windows are selected</summary><p class="notice">Oracle scans upcoming windows from 1 to 6 hours, at hourly intervals, within each of the next seven local calendar days. It uses matching dates in up to eight previous years, requires at least five complete samples, and ranks by agreement then typical absolute movement. Flat returns are not counted as rises or falls. Only the strongest qualifying window per day is shown. Price changes exclude fees, spreads and slippage. No trading advice.</p><p class="notice">Hourly source: <a href="https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles" target="_blank" rel="noopener">Coinbase Exchange BTC-USD candles</a>. Data gaps are not filled with invented prices.</p></details></section><details class="panel more"><summary>Explore the 7–30 day outlook and price charts</summary><section class="panel"><div class="controls"><label>Forecast starting date (UTC)<input id="date" type="date" disabled></label><label>Forecast horizon<select id="horizon"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label><button id="refresh">Refresh data</button></div><p id="status" class="notice" role="status">Loading daily Bitcoin prices…</p><details><summary>Import historical prices instead</summary><label>Coin Metrics CSV (time and PriceUSD or ReferenceRateUSD)<input id="upload" type="file" accept=".csv,text/csv"></label></details></section>
 <div id="result" hidden><section class="panel"><div class="hero"><div><small id="asof"></small><div class="price" id="price"></div><div class="outlook" id="outlook"></div><p class="muted" id="sub"></p></div><div class="weather" id="weather" aria-hidden="true"></div></div><div class="stats"><div class="stat"><small>Median change</small><strong id="change"></strong></div><div class="stat"><small>Historical up years</small><strong id="odds"></strong></div><div class="stat"><small>Median end price</small><strong id="target"></strong></div></div></section>
 <section class="panel"><h2>Daily outlook</h2><p class="notice">Each day shows the historical median one-day move into that date, rather than the cumulative change. UTC.</p><div id="days" class="strip"></div></section>
 <section class="panel"><h2>Projected price path</h2><svg id="chart" class="chart" viewBox="0 0 680 280" role="img" aria-label="Historical median forecast and 20th to 80th percentile scenario range"></svg><div class="legend"><span><b class="dot">━</b> Median scenario</span><span><b class="band">■</b> Middle 60% of historical scenarios</span></div><p class="notice">Historical spread, not a calibrated probability interval or guaranteed price target.</p></section>
 <section class="panel"><h2>Same date in past years</h2><div class="row muted"><span>Year</span><span>Start price</span><span>End change</span></div><div id="years"></div><p class="notice">Only years with a complete daily price path and ending before the selected date are used.</p></section></div></details>
 <section class="panel"><details><summary>How Oracle works</summary><p class="muted">Like a seasonal weather forecast, Oracle looks at what Bitcoin did after the same calendar date in earlier years. Each historical path is converted to percentage returns, then applied to the selected day's price. The median is the central scenario; historical percentiles show how widely outcomes varied.</p><p class="notice">This is an experimental seasonality model, not a live trading signal. It does not incorporate market news, macroeconomics or predict future returns. Daily reference prices are not live quotes. Hourly weather uses separate Coinbase candles and local clock times. No money is traded.</p></details></section>
-<footer>Data source: <a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener">Coin Metrics community archive</a>. All dates UTC. Build 03.</footer></main>
+<footer>Data source: <a href="https://github.com/coinmetrics/data" target="_blank" rel="noopener">Coin Metrics community archive</a>. Daily charts use UTC; weekly windows use your local time. Build 04.</footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), DAY=86400000, source='https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv';
@@ -53,56 +53,74 @@ function block(map,t,hours){
  if(rows.some(a=>!a))return null;
  return {ret:rows.at(-1)[4]/rows[0][3]-1,range:Math.max(...rows.map(a=>a[2]))/Math.min(...rows.map(a=>a[1]))-1};
 }
-function hourWeather(samples){
- const med=quantile(samples.map(x=>x.ret),.5),swing=quantile(samples.map(x=>x.range),.5),up=samples.filter(x=>x.ret>0).length;
- const lean=up/samples.length>=.65&&med>0?'☀️ Usually rose':up/samples.length<=.35&&med<0?'🌧️ Usually fell':'☁️ Mixed';
- return {med,swing,up,lean};
-}
-let hourRun=0;
-async function hourly(){
- const run=++hourRun,selected=localStart($('hourdate').value),out=$('hourrows'),status=$('hourstatus'),recent=$('recent');
- out.replaceChildren();recent.textContent='';$('quicksummary').textContent='Checking historical patterns…';
- if(!Number.isFinite(+selected)){status.textContent='Choose a valid date.';return}
- $('hourrefresh').disabled=true;status.textContent='Loading historical hourly Bitcoin data…';
- const cutoff=Math.min(Date.now(),+selected),next=new Date(selected);next.setDate(next.getDate()+1);
- const y=selected.getFullYear(),m=selected.getMonth(),d=selected.getDate();
- const years=[];for(let yr=y-1;yr>=Math.max(2016,y-8);yr--){const a=new Date(yr,m,d);if(a.getMonth()===m&&a.getDate()===d){const b=new Date(a);b.setDate(b.getDate()+1);if(+b<=cutoff)years.push({yr,a,b})}}
- let errors=0;const maps=[];
- try{
-  for(let i=0;i<years.length;i+=3){const group=await Promise.allSettled(years.slice(i,i+3).map(async h=>({...h,map:await candles(+h.a,+h.b)})));if(run!==hourRun)return;for(const item of group){if(item.status==='fulfilled')maps.push(item.value);else errors++}}
-  if(run!==hourRun)return;
-  const head=cell('div','','window muted hourhead');head.append(cell('span','Your local time'),cell('span','Historical outlook'),cell('span','Typical move','technical'));out.append(head);
-  let shown=0;const windows=[];
-  for(let t=+selected;t<+next;t+=2*HOUR){
-   const end=Math.min(t+2*HOUR,+next),hours=(end-t)/HOUR;if(hours!==2)continue;
-   const cur=new Date(t),targetEnd=new Date(end),samples=[];
-   for(const h of maps){const a=new Date(h.yr,m,d,cur.getHours(),cur.getMinutes()),b=new Date(+a+2*HOUR);if(a.getHours()!==cur.getHours()||a.getMinutes()!==cur.getMinutes()||b.getHours()!==targetEnd.getHours()||b.getMinutes()!==targetEnd.getMinutes()||+b>+h.b)continue;const v=block(h.map,+a,2);if(v&&Number.isFinite(v.range))samples.push(v)}
-   const row=cell('div','','window'),time=cell('div','');time.append(cell('strong',fmtTime(cur)+' – '+fmtTime(targetEnd)));
-   if(samples.length<3){row.append(time,cell('span','Not enough history','muted'),cell('span','—','technical'));out.append(row);continue}
-   const w=hourWeather(samples);shown++;windows.push({t,end,w,n:samples.length});time.append(cell('small','Typical swing '+(100*w.swing).toFixed(1)+'%','technical'));
-   const freq=cell('div','');freq.append(cell('div',w.lean,'simple-label'),cell('small',w.swing>=.02?'⛈️ Bigger swings':'','risk'),cell('small',Math.round(100*w.up/samples.length)+'% • '+w.up+' of '+samples.length+' years rose','technical'));
-   row.append(time,freq,cell('strong',pct(w.med),(w.med>=0?'up':'down')+' technical'));out.append(row);
+const MIN_YEARS=5, LOOKAHEAD=7, MAX_HOURS=6;
+function rank(a,b){return b.agreement-a.agreement||Math.abs(b.med)-Math.abs(a.med)||a.hours-b.hours||a.start-b.start}
+function matchingDate(target,year){const d=new Date(year,target.getMonth(),target.getDate());return d.getMonth()===target.getMonth()&&d.getDate()===target.getDate()?d:null}
+function endDay(d){const e=new Date(d);e.setDate(e.getDate()+1);return e}
+function windowsForDay(day,hist,now){
+ const list=[],end=+endDay(day);
+ for(let t=+day;t<end;t+=HOUR){
+  if(t<now)continue;
+  const cur=new Date(t);
+  for(let hours=1;hours<=MAX_HOURS&&t+hours*HOUR<=end;hours++){
+   const targetEnd=new Date(t+hours*HOUR),samples=[];
+   for(const h of hist){
+    const a=new Date(h.day.getFullYear(),h.day.getMonth(),h.day.getDate(),cur.getHours(),cur.getMinutes()),b=new Date(+a+hours*HOUR);
+    if(a.getHours()!==cur.getHours()||a.getMinutes()!==cur.getMinutes()||b.getHours()!==targetEnd.getHours()||b.getMinutes()!==targetEnd.getMinutes()||+b>+endDay(h.day))continue;
+    const v=block(h.map,+a,hours);if(v&&Number.isFinite(v.ret)&&Number.isFinite(v.range))samples.push(v);
+   }
+   if(samples.length<MIN_YEARS)continue;
+   const n=samples.length,up=samples.filter(x=>x.ret>0).length,down=samples.filter(x=>x.ret<0).length;
+   const med=quantile(samples.map(x=>x.ret),.5),swing=quantile(samples.map(x=>x.range),.5),rising=up>down,hits=Math.max(up,down);
+   if((rising&&med<=0)||(!rising&&med>=0))continue;
+   list.push({start:t,end:t+hours*HOUR,hours,n,hits,agreement:hits/n,med,swing,rising});
   }
-  const upcoming=windows.filter(x=>x.t>=Date.now()),eligible=upcoming.length?upcoming:windows;
-  const summary=$('quicksummary');summary.replaceChildren();
-  if(!windows.length){summary.textContent='Not enough historical data for this day.'}
-  else {summary.append(cell('p',upcoming.length?'Upcoming windows':'Selected day (elapsed windows only)','plain'));
-  const rises=eligible.filter(x=>x.w.lean.startsWith('☀️')).sort((a,b)=>b.w.up/b.n-a.w.up/a.n||b.w.med-a.w.med);
-  const falls=eligible.filter(x=>x.w.lean.startsWith('🌧️')).sort((a,b)=>a.w.up/a.n-b.w.up/b.n||a.w.med-b.w.med);
-  const timeOf=x=>fmtTime(new Date(x.t))+' – '+fmtTime(new Date(x.end));
-  summary.append(cell('p',rises.length?'☀️ Strongest historical upward lean: '+timeOf(rises[0]):'☁️ No clear historical upward window','lead'));
-  if(falls.length)summary.append(cell('p','🌧️ Strongest historical downward lean: '+timeOf(falls[0])));
-  if(rises.length)summary.append(cell('p','Bitcoin rose in '+rises[0].w.up+' of '+rises[0].n+' past years during that window. This is not a proven probability.','plain'));
-  summary.append(cell('p','Historical patterns can change. No window is guaranteed.','plain'));}
-  status.textContent=selected.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' • '+Intl.DateTimeFormat().resolvedOptions().timeZone+' • '+shown+' windows with data • '+maps.length+' of '+years.length+' year requests completed'+(errors?' • '+errors+' failed':'')+'.';
-  const end=Math.floor(cutoff/HOUR)*HOUR,start=end-24*HOUR;
-  try{const map=await candles(start,end);if(run!==hourRun)return;const v=block(map,start,24);if(v)recent.textContent='Market context at '+new Date(end).toLocaleString()+' — preceding 24 hours: '+pct(v.ret)+' move, '+(100*v.range).toFixed(1)+'% high/low swing.';else recent.textContent='Recent market context unavailable: incomplete hourly data.'}catch(e){if(run===hourRun)recent.textContent='Recent market context unavailable.'}
- }catch(e){if(run===hourRun){status.textContent='Hourly outlook unavailable: '+e.message;$('quicksummary').textContent='Historical data unavailable. Try refreshing.'}}
- finally{if(run===hourRun)$('hourrefresh').disabled=false}
+ }
+ return list.sort(rank);
 }
-function syncQuick(){const now=new Date(),tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);$('today').setAttribute('aria-pressed',String($('hourdate').value===localDate(now)));$('tomorrow').setAttribute('aria-pressed',String($('hourdate').value===localDate(tomorrow)))}
-function chooseDay(offset){const d=new Date();d.setDate(d.getDate()+offset);$('hourdate').value=localDate(d);syncQuick();hourly()}
-$('today').addEventListener('click',()=>chooseDay(0));$('tomorrow').addEventListener('click',()=>chooseDay(1));
-$('numbers').addEventListener('click',()=>{const on=$('hourrows').classList.toggle('show-numbers');$('numbers').setAttribute('aria-pressed',String(on));$('numbers').textContent=on?'Hide the numbers':'Show the numbers'});
-$('hourrefresh').addEventListener('click',hourly);$('hourdate').addEventListener('change',()=>{syncQuick();hourly()});chooseDay(0);
+let scanRun=0, scanResults=null;
+function displayPicks(){
+ if(!scanResults)return;
+ const threshold=+$('threshold').value/100,out=$('hourrows'),summary=$('quicksummary');out.replaceChildren();summary.replaceChildren();
+ const now=Date.now(),picks=scanResults.days.map(day=>day.windows.find(w=>w.start>=now&&w.agreement>=threshold)).filter(Boolean);
+ const incomplete=scanResults.errors>0||scanResults.days.some(d=>d.available<MIN_YEARS);
+ summary.append(cell('p',picks.length?picks.length+' qualifying '+(picks.length===1?'day':'days')+' in the next seven days':incomplete?'No qualifying windows in the available data':'No qualifying windows in the next seven days','lead'));
+ summary.append(cell('p','Minimum '+$('threshold').value+'% historical agreement. '+(incomplete?'Some history was unavailable.':'Only the strongest window on each qualifying day is shown.'),'plain'));
+ for(const w of picks){
+  const card=cell('article','','pick'),start=new Date(w.start),end=new Date(w.end);
+  card.append(cell('h3',start.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})),cell('p',fmtTime(start)+' – '+fmtTime(end)+' · '+w.hours+'h','lead'),cell('p',w.rising?'☀️ Historically upward':'🌧️ Historically downward',w.rising?'up':'down'),cell('p',Math.round(w.agreement*100)+'% historical agreement','agreement'),cell('p',w.hits+' of '+w.n+' matching years moved '+(w.rising?'up':'down')+'.','plain'),cell('p','Typical historical move: '+pct(w.med),w.rising?'up':'down'));
+  if(w.swing>=.02)card.append(cell('p','⛈️ Larger historical swings in either direction','risk'));
+  out.append(card);
+ }
+ $('hourstatus').textContent='Local time: '+Intl.DateTimeFormat().resolvedOptions().timeZone+' • '+scanResults.days.length+' days scanned'+(scanResults.errors?' • '+scanResults.errors+' historical requests failed':'')+'.';
+}
+async function scan(){
+ const run=++scanRun,now=Date.now(),today=new Date(now);today.setHours(0,0,0,0);
+ scanResults=null;$('hourrows').replaceChildren();$('quicksummary').textContent='Scanning the next seven days…';$('hourrefresh').disabled=true;
+ try{
+  const days=Array.from({length:LOOKAHEAD},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+  const tasks=[];
+  // One seven-day request per historical year where possible, within the API candle limit.
+  for(let offset=1;offset<=8;offset++){
+   const matches=days.map(day=>matchingDate(day,day.getFullYear()-offset));
+   const valid=matches.filter(Boolean).filter(d=>+endDay(d)<=now);
+   if(!valid.length)continue;
+   const start=Math.min(...valid.map(Number)),end=Math.max(...valid.map(d=>+endDay(d)));
+   if((end-start)/HOUR<=300)tasks.push({start,end,matches});
+   else for(let i=0;i<matches.length;i++){const d=matches[i];if(d&&+endDay(d)<=now){const one=Array(days.length).fill(null);one[i]=d;tasks.push({start:+d,end:+endDay(d),matches:one})}}
+  }
+  const maps=days.map(()=>[]);let errors=0;
+  for(let i=0;i<tasks.length;i+=2){
+   const group=await Promise.allSettled(tasks.slice(i,i+2).map(async t=>({t,map:await candles(t.start,t.end)})));
+   if(run!==scanRun)return;
+   for(const g of group){if(g.status==='rejected'){errors++;continue}const {t,map}=g.value;t.matches.forEach((day,j)=>{if(day&&+endDay(day)<=now)maps[j].push({day,map})})}
+   $('hourstatus').textContent='Loaded '+Math.min(i+2,tasks.length)+' of '+tasks.length+' historical data requests…';
+  }
+  if(run!==scanRun)return;
+  scanResults={errors,days:days.map((day,i)=>({available:maps[i].length,windows:windowsForDay(day,maps[i],now)}))};
+  displayPicks();
+ }catch(e){if(run===scanRun){$('quicksummary').textContent='Historical data unavailable. Try refreshing.';$('hourstatus').textContent=e.message}}
+ finally{if(run===scanRun)$('hourrefresh').disabled=false}
+}
+$('threshold').addEventListener('change',displayPicks);$('hourrefresh').addEventListener('click',scan);scan();
 </script></body></html>
